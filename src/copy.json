@@ -1,0 +1,120 @@
+{
+  "hero": "Your AI says resolved. Your refund log says otherwise.",
+  "sub": "A 30-day financial reconciliation for Shopify brands on Fin, Gorgias, or Zendesk AI — the real cost per completed issue.",
+  "problem": "The dashboard says 71%. The P&L disagrees.",
+  "pains": [
+    "The AI bill went from $4,000 to $9,000 in a month. Finance asked if it was worth it. You didn't have an answer — just the vendor's own dashboard.",
+    "\"Resolved\" means the AI closed the conversation. It doesn't mean the customer didn't email back three days later, or file a refund an hour after.",
+    "Your AI once quoted a 90-day return window against your 30-day policy. That counted as a resolution in the dashboard — and as a refund in Shopify.",
+    "The proof exists, but it's split across your helpdesk, your Shopify refund log, and the AI invoice. Nobody has time to stitch three exports together by hand."
+  ],
+  "how": "Three exports in. One page out.",
+  "steps": [
+    [
+      "Export three files.",
+      "Pull your helpdesk ticket export, your Shopify refund log, and your AI vendor invoice. No integrations, no API keys, no onboarding calls."
+    ],
+    [
+      "We reconcile the dollars.",
+      "The engine matches tickets to orders, then flags repeat contacts within 7 days, refunds issued after an AI close, and tickets a human had to finish."
+    ],
+    [
+      "Walk the number into finance.",
+      "You get a one-page report with your true cost per genuinely completed issue — a number a CFO can sign a renewal (or a renegotiation) on."
+    ]
+  ],
+  "benefits": "Built for the invoice conversation.",
+  "cards": [
+    [
+      "A number finance will sign off on",
+      "One figure, reconciled from your own data, instead of the vendor's self-graded dashboard."
+    ],
+    [
+      "See your false resolution rate",
+      "Exactly how many \"resolved\" tickets came back within 7 days, with every ticket listed so you can verify it yourself."
+    ],
+    [
+      "Catch refund leakage",
+      "Refunds processed right after an AI close, totaled in dollars, tied to the tickets that caused them."
+    ],
+    [
+      "Count the labor the vendor doesn't",
+      "Human rework on tickets the AI already billed you for, priced at your actual agent cost."
+    ],
+    [
+      "No integrations, ever",
+      "Three CSV exports. You can run your first reconciliation the same afternoon you export."
+    ],
+    [
+      "Leverage at renewal time",
+      "Walk into the vendor conversation with your number instead of theirs."
+    ]
+  ],
+  "pricing": "Pay for the audit. Keep the receipts.",
+  "tiers": [
+    {
+      "name": "One-Time Audit",
+      "price": "$2,499 one-time",
+      "items": [
+        "One 30-day reconciliation across one helpdesk and one Shopify store",
+        "One-page executive report, downloadable PDF",
+        "Full flagged-ticket drill-down table",
+        "Email support during your audit"
+      ],
+      "best": "proving (or disproving) the AI bill once, before a renewal.",
+      "button": "Reserve my audit spot"
+    },
+    {
+      "name": "Monitoring",
+      "price": "$499/month",
+      "items": [
+        "Everything in the Audit, refreshed every month via re-upload",
+        "Month-over-month baseline: watch false resolutions and refund leakage trend",
+        "Up to 15,000 tickets reconciled per month",
+        "Priority email support"
+      ],
+      "best": "brands on outcome-based AI pricing whose bill moves every month.",
+      "button": "Reserve my monitoring spot"
+    },
+    {
+      "name": "Portfolio",
+      "price": "$1,499/month",
+      "items": [
+        "Monthly monitoring across up to 10 brands",
+        "A separate finance-ready report per brand, same methodology on all of them",
+        "Up to 100,000 tickets reconciled per month across brands",
+        "Dedicated support contact"
+      ],
+      "best": "operators and PE teams who need the same number across every brand.",
+      "button": "Reserve my portfolio spot"
+    }
+  ],
+  "faq": [
+    [
+      "Is this available yet?",
+      "Not yet — we're opening a founding-user group now. Sign up and you'll get early access when we launch, your first 30-day reconciliation free, and the data checklist so your exports are ready on day one. We'll never pretend otherwise: you're joining early, and founding users shape what gets built."
+    ],
+    [
+      "Is $2,499 worth it for one report?",
+      "The illustrative example shows $9,840 in refund exposure and $1,630 in estimated rework labor. Whether a paid audit is worthwhile depends on your AI spend, what the audit finds, and your renewal terms. Your first audit is free as a founding user."
+    ],
+    [
+      "How is this different from my AI vendor's dashboard?",
+      "Your vendor's dashboard counts what the AI did. It can't see your Shopify refund log or your agents' rework, and it has no reason to look. We reconcile their claims against your order outcomes and your costs — the dashboard grades its own homework; we grade it against the P&L."
+    ],
+    [
+      "How much work is it on my side?",
+      "We start with a helpdesk export, Shopify refund data, and your AI invoice. The export checklist specifies the fields we need. If an export lacks refund timestamps or reliable order IDs, we’ll flag what can’t be verified."
+    ],
+    [
+      "What happens to my customer and order data?",
+      "This page collects only your email and signup source. Don’t send customer or order data. Before any pilot, we’ll agree what exports are needed, how they’ll be handled, and when they’ll be deleted."
+    ],
+    [
+      "Will this make my AI rollout look bad to finance?",
+      "It makes it look honest. If the AI is working, you'll finally have independent proof — the strongest case for expanding coverage. If part of it isn't, you'll find out from your own report instead of from a CFO who found the refund trend first."
+    ]
+  ],
+  "value": "One page that reconciles what your AI claimed against what it actually cost — from your own exports, in days not quarters.",
+  "risk": "Founding users get early access and their first 30-day reconciliation free at launch. No card, no commitment — just your email."
+}

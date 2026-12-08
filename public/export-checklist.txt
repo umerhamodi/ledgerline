@@ -1,0 +1,13 @@
+LEDGERLINE — FOUNDING-USER EXPORT CHECKLIST
+
+For planning only. Do not send raw customer, payment or order data to this site.
+
+1. Helpdesk: ticket ID, stable pseudonymous customer ID, order ID (if linked),
+   channel, reason, timestamps and timezone, AI close indicator, reopen and
+   human completion events. Include seven days after the audit window.
+2. Shopify: order ID, refund transaction ID, amount and currency, and refund
+   timestamp. A total refunded amount alone does not prove timing.
+3. Billing: audit period, AI fees and credits, and billed-outcome counts.
+   For rework, add observed agent minutes and the loaded hourly cost.
+4. Agree on redaction and secure transfer before sharing any sample.
+   Do not include card numbers, tokens, addresses or raw message bodies.
