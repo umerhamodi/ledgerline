@@ -3,9 +3,9 @@
   "sub": "A 30-day financial reconciliation for Shopify brands on Fin, Gorgias, or Zendesk AI — the real cost per completed issue.",
   "problem": "The dashboard says 71%. The P&L disagrees.",
   "pains": [
-    "The AI bill went from $4,000 to $9,000 in a month. Finance asked if it was worth it. You didn't have an answer — just the vendor's own dashboard.",
-    "\"Resolved\" means the AI closed the conversation. It doesn't mean the customer didn't email back three days later, or file a refund an hour after.",
-    "Your AI once quoted a 90-day return window against your 30-day policy. That counted as a resolution in the dashboard — and as a refund in Shopify.",
+    "If your AI bill grows from $4,000 to $9,000, finance needs more than the vendor’s dashboard to decide whether it was worth it.",
+    "A reported resolution doesn’t necessarily capture a separate repeat contact, a later refund, or work an agent had to finish.",
+    "An AI agent might quote a 90-day return window against a 30-day policy. A closed ticket alone can’t tell finance what that exception cost.",
     "The proof exists, but it's split across your helpdesk, your Shopify refund log, and the AI invoice. Nobody has time to stitch three exports together by hand."
   ],
   "how": "Three exports in. One page out.",
@@ -42,8 +42,8 @@
       "Human rework on tickets the AI already billed you for, priced at your actual agent cost."
     ],
     [
-      "No integrations, ever",
-      "Three CSV exports. You can run your first reconciliation the same afternoon you export."
+      "No integrations for the audit",
+      "Start with three exports. The readiness checklist shows which fields you’ll need before running a reconciliation."
     ],
     [
       "Leverage at renewal time",

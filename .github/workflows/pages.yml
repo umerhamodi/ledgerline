@@ -2,6 +2,7 @@ name: Build and deploy Ledgerline
 on:
   push:
     branches: [main]
+    paths-ignore: ['docs/**', '**.md']
   workflow_dispatch:
 permissions:
   contents: read
@@ -24,8 +25,11 @@ jobs:
           node-version: 24
           cache: npm
       - run: npm ci
+      - run: npm test
       - run: npm run build
         env:
+          PAGES_BASE_PATH: /ledgerline/
+          VITE_GOOGLE_ENABLED: ${{ vars.GOOGLE_ENABLED }}
           VITE_SUPABASE_URL: ${{ vars.SUPABASE_URL }}
           VITE_SUPABASE_PUBLISHABLE_KEY: ${{ vars.SUPABASE_PUBLISHABLE_KEY }}
       - uses: actions/upload-pages-artifact@v3

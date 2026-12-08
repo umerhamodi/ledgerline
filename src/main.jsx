@@ -1,10 +1,13 @@
+import hosted from './hosted-public.json';
 import React,{useRef,useState} from 'react';
 import {createRoot} from 'react-dom/client';
 import c from './copy.json';
+import {BrowserRouter,Routes,Route,Link} from 'react-router-dom';
+import {AuditNew,AuditHistory,Gate,SignIn,useAuth,configured,event} from './Workspace.jsx';
 import './style.css';
 const asset=import.meta.env.BASE_URL;
-const url=import.meta.env.VITE_SUPABASE_URL?.replace(/\/$/,'');
-const key=import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY;
+const url=(import.meta.env.VITE_SUPABASE_URL||hosted.url)?.replace(/\/$/,'');
+const key=import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY||hosted.publishableKey;
 const ready=Boolean(url?.startsWith('https://') && key?.startsWith('sb_publishable_'));
 const call='Get my free reconciliation';
 const privacy='No spam, no sharing your email. One launch note.';
@@ -30,10 +33,11 @@ function Report({mini=false}){return <div className={mini?'paper':'report-grid'}
  <article className="card"><h3>What the reconciliation found</h3><dl>{rowsB.map(([l,v,x])=><div key={l}><dt>{l}</dt><dd className={x?'discrepancy':''}>{v}</dd></div>)}<div className="total"><dt>True cost per genuinely completed issue</dt><dd>$1.79</dd></div></dl><p className="small">That’s about 70% above the dashboard number, before counting the $9,840 in refund exposure.</p></article></>}</div>}
 function App(){
  const dlg=useRef(null);const [choice,choose]=useState('');
- function reserve(t){choose(t);dlg.current.showModal();}
+ function reserve(t){event('checkout_clicked');choose(t);dlg.current.showModal();}
+ React.useEffect(()=>{const el=document.getElementById('pricing');if(!el||!configured||!window.IntersectionObserver)return;const observer=new IntersectionObserver(entries=>{if(entries.some(e=>e.isIntersecting)){event('pricing_viewed');observer.disconnect();}},{threshold:.25});observer.observe(el);return ()=>observer.disconnect();},[]);
  return <>
  <a href="#main" className="skip">Skip to content</a>
- <header><nav className="wrap nav" aria-label="Main"><a className="brand" href="#top"><img src={asset+'ledger.svg'} alt="" width="33" height="33"/>Ledgerline</a><div className="navlinks"><a href="#how">How it works</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a></div><a className="btn" href="#signup">Get my free reconciliation</a></nav></header>
+ <header><nav className="wrap nav" aria-label="Main"><a className="brand" href="#top"><img src={asset+'ledger.svg'} alt="" width="33" height="33"/>Ledgerline</a><div className="navlinks"><a href="#how">How it works</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a></div>{configured&&import.meta.env.VITE_GOOGLE_ENABLED==='true'?<Link className="btn" to="/app/">Get my free reconciliation</Link>:<a className="btn" href="#signup">Get my free reconciliation</a>}</nav></header>
  <main id="main">
  <section id="top" className="wrap hero"><div className="hero-copy"><p className="eyebrow">FINANCIAL RECONCILIATION FOR CX TEAMS</p><h1>{c.hero}</h1><p className="sub">{c.sub}</p><Form source="hero"/></div><div className="hero-visual" aria-label="Illustrative reconciliation report"><Report mini/></div></section>
  <section className="band"><div className="wrap narrow"><h2>{c.problem}</h2><ul className="pains">{c.pains.map(x=><li key={x}>{x}</li>)}</ul></div></section>
@@ -46,4 +50,5 @@ function App(){
  </main><footer><div className="wrap"><a className="brand" href="#top"><img src={asset+'ledger.svg'} alt="" width="25" height="25"/>Ledgerline</a><span className="small">Founding-user preview · Not affiliated with the platforms named here.</span></div></footer>
  <dialog ref={dlg} aria-labelledby="reserve-title" onClick={e=>{if(e.target===dlg.current)dlg.current.close()}}><div><button className="close" aria-label="Close" onClick={()=>dlg.current.close()}>×</button><h2 id="reserve-title">Reserve your {choice} spot</h2><p>No card, no commitment.</p>{choice&&<Form key={choice} source="pricing" tier={choice}/>}</div></dialog>
  </>}
-createRoot(document.getElementById('root')).render(<App/>);
+function RoutesRoot(){const auth=useAuth();return <Routes><Route path="/" element={<App/>}/><Route path="/sign-in" element={<SignIn auth={auth}/>}/><Route path="/app" element={<Gate auth={auth}/>}><Route index element={<AuditNew/>}/><Route path="history" element={<AuditHistory/>}/></Route><Route path="/admin" element={<Gate auth={auth} admin/>}/><Route path="*" element={<main className="wrap"><section><h1>Page not found</h1><Link to="/">Back to Ledgerline</Link></section></main>}/></Routes>;}
+createRoot(document.getElementById('root')).render(<BrowserRouter basename={asset.replace(/\/$/,'')||'/'}><RoutesRoot/></BrowserRouter>);
